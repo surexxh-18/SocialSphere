@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials*.json
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db-*
+*.sqlite
+*.sqlite-*
+
+# Local photo uploads
+backend/uploads/
+backend/certs/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+

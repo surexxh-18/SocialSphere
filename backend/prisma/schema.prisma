@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  username      String
+  usernameLower String   @unique
+  displayName   String
+  passwordHash  String
+  role          String   @default("USER") // HOST_ADMIN | USER
+  avatarColor   String   @default("#00a884")
+  isOnline      Boolean  @default(false)
+  lastSeenAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions                 Session[]
+  createdCircles           Circle[]                  @relation("CircleCreator")
+  memberships              CircleMembership[]
+  joinRequests             JoinRequest[]             @relation("JoinRequester")
+  reviewedJoinRequests     JoinRequest[]             @relation("JoinReviewer")
+  conversationParticipants ConversationParticipant[]
+  sentMessages             Message[]                 @relation("MessageSender")
+  messageReceipts          MessageReceipt[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  csrfToken String
+  userId    String
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Circle {
+  id                   String   @id @default(uuid())
+  name                 String
+  description          String?
+  inviteCodeHash       String   @unique
+  inviteCodeCiphertext String
+  inviteCodeIv         String
+  inviteCodeAuthTag    String
+  maxMembers           Int      @default(15)
+  createdById          String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  createdBy     User               @relation("CircleCreator", fields: [createdById], references: [id])
+  memberships   CircleMembership[]
+  joinRequests  JoinRequest[]
+  conversations Conversation[]
+}
+
+model CircleMembership {
+  id        String    @id @default(uuid())
+  circleId  String
+  userId    String
+  role      String    @default("MEMBER") // ADMIN | MEMBER
+  status    String    @default("ACTIVE") // ACTIVE | REMOVED | BLOCKED
+  joinedAt  DateTime?
+  updatedAt DateTime  @updatedAt
+
+  circle Circle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([circleId, userId])
+  @@index([userId, status])
+  @@index([circleId, status])
+}
+
+model JoinRequest {
+  id           String    @id @default(uuid())
+  circleId     String
+  userId       String
+  status       String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  note         String?
+  reviewedById String?
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  circle     Circle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  user       User   @relation("JoinRequester", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User?  @relation("JoinReviewer", fields: [reviewedById], references: [id])
+
+  @@index([circleId, status])
+  @@index([userId, status])
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  circleId  String
+  type      String   // GROUP | DIRECT
+  title     String?
+  directKey String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  circle       Circle                    @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@unique([circleId, directKey])
+  @@index([circleId, type])
+}
+
+model ConversationParticipant {
+  id             String    @id @default(uuid())
+  conversationId String
+  userId         String
+  lastReadAt     DateTime?
+  joinedAt       DateTime  @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id              String    @id @default(uuid())
+  conversationId  String
+  senderId        String
+  clientMessageId String?
+  messageType     String    @default("TEXT") // TEXT | PHOTO | STICKER
+  stickerId       String?
+  ciphertext      String
+  iv              String
+  authTag         String
+  keyVersion      Int       @default(1)
+  attachmentKey   String?
+  attachmentMime  String?
+  attachmentSize  Int?
+  attachmentName  String?
+  deletedAt       DateTime?
+  deletedById     String?
+  createdAt       DateTime  @default(now())
+
+  conversation Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User             @relation("MessageSender", fields: [senderId], references: [id])
+  receipts     MessageReceipt[]
+
+  @@unique([senderId, clientMessageId])
+  @@index([conversationId, createdAt])
+}
+
+model MessageReceipt {
+  id          String    @id @default(uuid())
+  messageId   String
+  userId      String
+  deliveredAt DateTime?
+  readAt      DateTime?
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@index([userId, deliveredAt])
+}
+

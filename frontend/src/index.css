@@ -1,0 +1,600 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --meshly-bg: #050707;
+    --meshly-primary: #197278;
+    --meshly-secondary: #268d88;
+    --meshly-dark-green: #263f3d;
+    --meshly-text-secondary: #a7b5b3;
+    --meshly-border: #394947;
+    --meshly-surface: #151c1b;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 91, 89, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(25, 114, 120, 0.7);
+}
+
+/* Palette-matched subtle wallpaper for chat area */
+.chat-wallpaper-dark {
+  background-color: #050707;
+  background-image: radial-gradient(rgba(57, 73, 71, 0.32) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.chat-wallpaper-light {
+  background-color: #edddd4;
+  background-image: radial-gradient(rgba(40, 61, 59, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes ccShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cc-skeleton {
+  background: linear-gradient(
+    100deg,
+    #e8eeed 20%,
+    rgba(25, 114, 120, 0.2) 48%,
+    #e8eeed 76%
+  );
+  background-size: 200% 100%;
+  animation: ccShimmer 1.5s ease-in-out infinite;
+}
+
+.dark .cc-skeleton {
+  background: linear-gradient(
+    100deg,
+    #151c1b 20%,
+    #263f3d 48%,
+    #151c1b 76%
+  );
+  background-size: 200% 100%;
+}
+
+.meshly-mark {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.meshly-network-line {
+  fill: none;
+  stroke: #394947;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.meshly-network-node {
+  fill: #197278;
+}
+
+.meshly-auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 28px 16px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(25, 114, 120, 0.16), transparent 44%),
+    #050707;
+}
+
+.meshly-auth-wrap {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+.meshly-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 24px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.meshly-auth-brand strong {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.meshly-auth-brand small {
+  display: block;
+  margin-top: 4px;
+  color: #a7b5b3;
+  font-size: 0.82rem;
+}
+
+.meshly-brand-mark {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 10px rgba(38, 141, 136, 0.22));
+}
+
+.meshly-brand-mark .meshly-network-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meshly-brand-node 3.2s ease-in-out infinite;
+}
+
+.meshly-brand-mark .meshly-network-node:nth-of-type(2) { animation-delay: 160ms; }
+.meshly-brand-mark .meshly-network-node:nth-of-type(3) { animation-delay: 320ms; }
+.meshly-brand-mark .meshly-network-node:nth-of-type(4) { animation-delay: 480ms; }
+.meshly-brand-mark .meshly-network-node:nth-of-type(5) { animation-delay: 640ms; }
+
+.meshly-auth-card {
+  padding: 24px;
+  border: 1px solid #394947;
+  border-radius: 20px;
+  background: #151c1b;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38), 0 0 30px rgba(25, 114, 120, 0.06);
+}
+
+.meshly-auth-heading {
+  margin: 0;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.meshly-auth-subheading {
+  margin: 6px 0 22px;
+  color: #a7b5b3;
+  font-size: 0.875rem;
+}
+
+.meshly-form-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #d7e0de;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+}
+
+.meshly-auth-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #394947;
+  border-radius: 12px;
+  outline: none;
+  color: #fff;
+  background: #0c1211;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.meshly-auth-input::placeholder {
+  color: rgba(167, 181, 179, 0.58);
+}
+
+.meshly-auth-input:focus {
+  border-color: #268d88;
+  background: #0e1514;
+  box-shadow: 0 0 0 3px rgba(38, 141, 136, 0.16);
+}
+
+.meshly-auth-input-password {
+  padding-right: 48px;
+}
+
+.meshly-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: #a7b5b3;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.meshly-password-toggle:hover {
+  color: #fff;
+  background: rgba(38, 141, 136, 0.16);
+}
+
+.meshly-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: #fff;
+  background: #197278;
+  font: inherit;
+  font-size: 0.925rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(25, 114, 120, 0.2);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.meshly-primary-button:hover:not(:disabled) {
+  background: #268d88;
+  box-shadow: 0 10px 26px rgba(38, 141, 136, 0.26);
+}
+
+.meshly-primary-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.meshly-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.meshly-auth-footer {
+  margin: 20px 0 0;
+  color: #a7b5b3;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.meshly-auth-footer a {
+  color: #48aaa4;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.meshly-auth-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.meshly-mobile-nav {
+  position: fixed;
+  z-index: 40;
+  right: 12px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 12px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  min-height: 68px;
+  padding: 7px 5px;
+  border: 1px solid #394947;
+  border-top-color: rgba(167, 181, 179, 0.2);
+  border-radius: 20px;
+  background: rgba(21, 28, 27, 0.96);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.meshly-mobile-nav-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 1px;
+  border-radius: 13px;
+  color: #a7b5b3;
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.meshly-mobile-nav-item::before {
+  position: absolute;
+  top: -7px;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #268d88;
+  content: '';
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.meshly-mobile-nav-item svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 160ms ease;
+}
+
+.meshly-mobile-nav-item:hover {
+  color: #fff;
+  background: rgba(38, 141, 136, 0.08);
+}
+
+.meshly-mobile-nav-item.is-active {
+  color: #268d88;
+  background: rgba(38, 141, 136, 0.1);
+}
+
+.meshly-mobile-nav-item.is-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.meshly-mobile-nav-item.is-active svg {
+  transform: translateY(-1px);
+}
+
+.meshly-main-with-mobile-nav {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+.meshly-main-chat-open {
+  padding-bottom: 0;
+}
+
+.meshly-chat-container {
+  height: calc(100dvh - 8.75rem - env(safe-area-inset-bottom));
+}
+
+.meshly-chat-container--conversation-open {
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0%;
+}
+
+@keyframes meshly-brand-node {
+  0%, 78%, 100% { filter: drop-shadow(0 0 0 rgba(38, 141, 136, 0)); }
+  38% { filter: drop-shadow(0 0 5px rgba(38, 141, 136, 0.6)); }
+}
+
+.meshly-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #050707;
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+.meshly-splash-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.meshly-splash-glow {
+  position: absolute;
+  width: min(78vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(25, 114, 120, 0.3), rgba(25, 114, 120, 0) 68%);
+  filter: blur(20px);
+  animation: meshly-glow-breathe 3s ease-in-out infinite;
+}
+
+.meshly-splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.meshly-splash-mark {
+  width: 108px;
+  height: 108px;
+  filter: drop-shadow(0 0 16px rgba(25, 114, 120, 0.38));
+}
+
+.meshly-splash .meshly-network {
+  transform-origin: 50% 50%;
+  animation: meshly-network-rotate 24s linear infinite;
+}
+
+.meshly-splash .meshly-network-line {
+  stroke: #3d8f91;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: meshly-line-draw 400ms ease-out forwards;
+}
+
+.meshly-splash .meshly-network-line:nth-of-type(1) { animation-delay: 650ms; }
+.meshly-splash .meshly-network-line:nth-of-type(2) { animation-delay: 700ms; }
+.meshly-splash .meshly-network-line:nth-of-type(3) { animation-delay: 750ms; }
+.meshly-splash .meshly-network-line:nth-of-type(4) { animation-delay: 800ms; }
+.meshly-splash .meshly-network-line:nth-of-type(5) { animation-delay: 850ms; }
+.meshly-splash .meshly-network-line:nth-of-type(6) { animation-delay: 900ms; }
+.meshly-splash .meshly-network-line:nth-of-type(7) { animation-delay: 950ms; }
+.meshly-splash .meshly-network-line:nth-of-type(8) { animation-delay: 1000ms; }
+.meshly-splash .meshly-network-line:nth-of-type(9) { animation-delay: 1050ms; }
+
+.meshly-splash .meshly-network-node {
+  fill: #31a8ad;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    meshly-node-appear 480ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+    meshly-node-pulse 2.1s ease-in-out 1.2s infinite;
+}
+
+.meshly-splash .meshly-network-node:nth-of-type(1) { animation-delay: 140ms, 1.2s; }
+.meshly-splash .meshly-network-node:nth-of-type(2) { animation-delay: 260ms, 1.36s; }
+.meshly-splash .meshly-network-node:nth-of-type(3) { animation-delay: 380ms, 1.52s; }
+.meshly-splash .meshly-network-node:nth-of-type(4) { animation-delay: 500ms, 1.68s; }
+.meshly-splash .meshly-network-node:nth-of-type(5) { animation-delay: 620ms, 1.84s; }
+
+.meshly-splash-wordmark {
+  margin: 18px 0 0;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  opacity: 0;
+  animation: meshly-text-in 500ms ease-out 1.52s forwards;
+}
+
+.meshly-splash-tagline {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  letter-spacing: 0.015em;
+  opacity: 0;
+  animation: meshly-text-in 500ms ease-out 1.75s forwards;
+}
+
+@keyframes meshly-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes meshly-node-appear {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes meshly-node-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(49, 168, 173, 0)); }
+  50% { filter: drop-shadow(0 0 7px rgba(49, 168, 173, 0.65)); }
+}
+
+@keyframes meshly-network-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes meshly-glow-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes meshly-text-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-sticker-bounce,
+  .animate-sticker-wiggle,
+  .animate-sticker-pulse,
+  .cc-skeleton,
+  .meshly-splash *,
+  .meshly-splash {
+    animation: none;
+    transition: none;
+  }
+
+  .meshly-splash .meshly-network,
+  .meshly-splash .meshly-network-line,
+  .meshly-splash .meshly-network-node,
+  .meshly-splash .meshly-splash-glow,
+  .meshly-splash .meshly-splash-wordmark,
+  .meshly-splash .meshly-splash-tagline {
+    animation: none;
+    transition: none;
+  }
+
+  .meshly-splash .meshly-network-node {
+    opacity: 1;
+    transform: none;
+  }
+
+  .meshly-splash .meshly-network-line,
+  .meshly-splash-wordmark,
+  .meshly-splash-tagline,
+  .meshly-brand-mark .meshly-network-node,
+  .meshly-mobile-nav-item,
+  .meshly-mobile-nav-item::before,
+  .meshly-mobile-nav-item svg,
+  .meshly-auth-input,
+  .meshly-password-toggle,
+  .meshly-primary-button,
+  .meshly-auth-footer a {
+    animation: none;
+    transition: none;
+  }
+
+  .meshly-splash .meshly-network-line,
+  .meshly-splash-wordmark,
+  .meshly-splash-tagline {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-height: 720px) {
+  .meshly-auth-page {
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .meshly-main-with-mobile-nav {
+    padding-bottom: 0;
+  }
+
+  .meshly-chat-container {
+    height: calc(100dvh - 4.8rem);
+  }
+
+  .meshly-chat-container--conversation-open {
+    height: calc(100dvh - 4.8rem);
+    flex: none;
+  }
+}
